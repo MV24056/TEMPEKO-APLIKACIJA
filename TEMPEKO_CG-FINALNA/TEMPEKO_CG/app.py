@@ -125,9 +125,11 @@ def refresh():
     try:
         broj = fetch_zhms()
         msg = f'Preuzeto {broj} zapisa sa ZHMS-a.'
-    except Exception:
-        app.logger.exception('Greska pri preuzimanju ZHMS podataka')
-        msg = 'Preuzimanje nije uspjelo. Prikazani su posljednji sacuvani podaci.'
+    except Exception as e:
+        app.logger.exception('ZHMS greska')
+        msg = f'Greska: {type(e).__name__}: {e}'
+
+    return redirect(url_for('home', city=request.form.get('city'), msg=msg))
 
     return redirect(url_for('home', city=request.form.get('city'), msg=msg))
 @app.post('/graph')
