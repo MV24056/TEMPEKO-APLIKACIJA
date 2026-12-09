@@ -1,0 +1,1104 @@
+  
+ 
+  <style>
+    #myChart {
+      height: 400px;
+      width: 99%;
+    }
+	body {
+		height: 100%;
+		disply: block;
+	}
+    #myChartII, #myChartIII {
+      height: 400px;
+      width: 99%;
+    }
+	
+	.table-data{
+		min-width: 200px;
+	}
+	.table-data, .table-data tr , .table-data  td {
+		border: 1px solid #dad3d3;
+		border-collapse: collapse;
+		font-size: medium;
+		padding: 0 12px;
+	}
+	.table-data  th {
+		border: 1px solid black;
+		background: lightgray;
+		border-collapse: separate;
+	}
+  </style>
+       
+	<script src="/js/zingchart.min.js" ></script>
+</head>
+
+<body style="text-align: center;">
+
+
+	<div id="last-data-row" style="width: 100%;margin: -10px 0 5px 0;color: #343a40;text-align: left;">
+	</div>
+
+    <div id='myChart' ></div> </br>
+	<div id='myChartTableData1' ></div> 
+	
+	<a  href="&txt" download="aws-txt.txt"> </a></br>
+	<a id="tableDataFile" href="" download="myChart.csv" hidden>CSV</a>
+	 
+
+    <div id='myChartII' ></div> <br>
+	<div id='myChartTableData2' ></div> </br>
+	
+	<div id='myChartIII'  ></div>
+	<div id='myChartTableData3' ></div> </br>
+	
+
+
+ 	 <script src="/js/graph.js" ></script>
+  <script>
+    zingchart.MODULESDIR = "modules/";
+    ZC.LICENSE = ["569d52cefae586f634c54f86dc99e6a9", "ee6b7db5b51705a13dc2339db3edaf6d"];
+  </script>
+   <script>
+   	var time_zone=0;
+   
+   //racunanje ljetnjeg\zimskog vremena
+   var year=(new Date()).getFullYear();
+   //console.log(year);
+	const d1 = new Date("April 1, "+year+" 03:00:00");
+	const d2 = new Date("November 1, "+year+" 03:00:00");
+
+	let day = (d1.getDay()==0 ? 7 : d1.getDay());
+//	console.log(day);
+	d1.setDate(d1.getDate() - day);
+	day = (d2.getDay()==0 ? 7 : d2.getDay());
+	d2.setDate(d2.getDate() - day);
+	//console.log(day);
+	console.log(d1);
+	console.log(d2);
+	
+	var today=new Date();
+	if(today>d1 && today<d2) time_zone=1;
+	else time_zone=0;
+
+
+   
+   
+
+	  
+	var prvCode=	[ 'N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW','N'];
+    var prvColor=	[ '#c80000','#c8503c','#c8785a','#c88c69','#c8a078','#c8b487','#c8c896','#c8dca5','#c904c3','#c92ce1','#c954ff','#c97d1d','#c9a53b','red','blue','yellow','green'];
+
+	var DataAll= {G1:{RR:[
+[1796802000000,0.00],
+[1796802600000,0.00],
+[1796803200000,0.00],
+[1796803800000,0.00],
+[1796804400000,0.00],
+[1796805000000,0.00],
+[1796805600000,0.00],
+[1796806200000,0.00],
+[1796806800000,0.00],
+[1796807400000,0.00],
+[1796808000000,0.00],
+[1796808600000,0.00],
+[1796809200000,0.00],
+[1796809800000,0.00],
+[1796810400000,0.00],
+[1796811000000,0.00],
+[1796811600000,0.00],
+[1796812200000,0.00],
+[1796812800000,0.00],
+[1796813400000,0.00],
+[1796814000000,0.00],
+[1796814600000,0.00],
+[1796815200000,0.00],
+[1796815800000,0.00],
+[1796816400000,0.00],
+[1796817000000,0.00],
+[1796817600000,0.00],
+[1796818200000,0.00],
+[1796818800000,0.00],
+[1796819400000,0.00],
+[1796820000000,0.00],
+[1796820600000,0.00],
+[1796821200000,0.00],
+[1796821800000,0.00],
+[1796822400000,0.00],
+[1796823000000,0.00],
+[1796823600000,0.00],
+[1796824200000,0.00],
+[1796824800000,0.00],
+[1796825400000,0.00],
+[1796826000000,0.00],
+[1796826600000,0.00],
+[1796827200000,0.00],
+[1796827800000,0.00],
+[1796828400000,0.00],
+[1796829000000,0.00],
+[1796829600000,0.00],
+[1796830200000,0.00],
+[1796830800000,0.00],
+[1796831400000,0.00],
+[1796832000000,0.00],
+[1796832600000,0.00],
+[1796833200000,0.00],
+[1796833800000,0.00],
+[1796834400000,0.00],
+[1796835000000,0.00],
+[1796835600000,0.00],
+[1796836200000,0.00],
+[1796836800000,0.00],
+[1796837400000,0.00],
+[1796838000000,0.00],
+[1796838600000,0.00],
+[1796839200000,0.00],
+[1796839800000,0.00],
+[1796840400000,0.00],
+[1796841000000,0.00],
+[1796841600000,0.00],
+[1796842200000,0.00],
+[1796842800000,0.00],
+[1796843400000,0.00],
+],T:[
+[1796802000000,0.60],
+[1796802600000,0.70],
+[1796803200000,1.00],
+[1796803800000,1.30],
+[1796804400000,1.60],
+[1796805000000,2.00],
+[1796805600000,2.50],
+[1796806200000,3.00],
+[1796806800000,3.30],
+[1796807400000,4.10],
+[1796808000000,4.20],
+[1796808600000,4.40],
+[1796809200000,4.60],
+[1796809800000,5.10],
+[1796810400000,5.50],
+[1796811000000,5.60],
+[1796811600000,5.90],
+[1796812200000,6.30],
+[1796812800000,6.80],
+[1796813400000,7.30],
+[1796814000000,7.10],
+[1796814600000,7.00],
+[1796815200000,7.20],
+[1796815800000,7.40],
+[1796816400000,7.80],
+[1796817000000,8.40],
+[1796817600000,9.30],
+[1796818200000,9.40],
+[1796818800000,9.40],
+[1796819400000,9.70],
+[1796820000000,9.70],
+[1796820600000,9.90],
+[1796821200000,10.00],
+[1796821800000,10.30],
+[1796822400000,10.10],
+[1796823000000,9.80],
+[1796823600000,9.60],
+[1796824200000,9.70],
+[1796824800000,10.10],
+[1796825400000,10.50],
+[1796826000000,10.30],
+[1796826600000,10.00],
+[1796827200000,9.60],
+[1796827800000,9.20],
+[1796828400000,8.90],
+[1796829000000,8.70],
+[1796829600000,8.50],
+[1796830200000,8.20],
+[1796830800000,7.70],
+[1796831400000,7.30],
+[1796832000000,6.90],
+[1796832600000,6.60],
+[1796833200000,6.20],
+[1796833800000,5.90],
+[1796834400000,5.50],
+[1796835000000,5.50],
+[1796835600000,5.40],
+[1796836200000,5.20],
+[1796836800000,5.00],
+[1796837400000,5.00],
+[1796838000000,5.00],
+[1796838600000,4.90],
+[1796839200000,4.60],
+[1796839800000,4.10],
+[1796840400000,3.90],
+[1796841000000,3.90],
+[1796841600000,4.00],
+[1796842200000,3.90],
+[1796842800000,4.00],
+[1796843400000,3.90],
+],H:[
+[1796802000000,77.00],
+[1796802300000,78.00],
+[1796802600000,78.00],
+[1796803200000,77.00],
+[1796803800000,77.00],
+[1796804100000,78.00],
+[1796804400000,77.00],
+[1796805000000,76.00],
+[1796805600000,67.00],
+[1796805900000,66.00],
+[1796806200000,66.00],
+[1796806800000,64.00],
+[1796807400000,66.00],
+[1796807700000,66.00],
+[1796808000000,65.00],
+[1796808600000,62.00],
+[1796809200000,61.00],
+[1796809500000,61.00],
+[1796809800000,58.00],
+[1796810400000,55.00],
+[1796811000000,52.00],
+[1796811300000,52.00],
+[1796811600000,50.00],
+[1796812200000,51.00],
+[1796812800000,50.00],
+[1796813100000,48.00],
+[1796813400000,49.00],
+[1796814000000,50.00],
+[1796814600000,48.00],
+[1796814900000,49.00],
+[1796815200000,49.00],
+[1796815800000,49.00],
+[1796816400000,49.00],
+[1796816700000,47.00],
+[1796817000000,45.00],
+[1796817600000,43.00],
+[1796818200000,45.00],
+[1796818500000,44.00],
+[1796818800000,45.00],
+[1796819400000,45.00],
+[1796820000000,44.00],
+[1796820300000,45.00],
+[1796820600000,45.00],
+[1796821200000,45.00],
+[1796821800000,45.00],
+[1796822100000,45.00],
+[1796822400000,45.00],
+[1796823000000,45.00],
+[1796823600000,46.00],
+[1796823900000,46.00],
+[1796824200000,46.00],
+[1796824800000,45.00],
+[1796825400000,45.00],
+[1796825700000,46.00],
+[1796826000000,46.00],
+[1796826600000,48.00],
+[1796827200000,50.00],
+[1796827500000,51.00],
+[1796827800000,52.00],
+[1796828400000,52.00],
+[1796829000000,52.00],
+[1796829300000,52.00],
+[1796829600000,53.00],
+[1796830200000,55.00],
+[1796830800000,57.00],
+[1796831100000,60.00],
+[1796831400000,61.00],
+[1796832000000,63.00],
+[1796832600000,65.00],
+[1796832900000,66.00],
+[1796833200000,67.00],
+[1796833800000,68.00],
+[1796834400000,69.00],
+[1796834700000,70.00],
+[1796835000000,69.00],
+[1796835600000,71.00],
+[1796836200000,71.00],
+[1796836500000,72.00],
+[1796836800000,71.00],
+[1796837400000,70.00],
+[1796838000000,71.00],
+[1796838300000,71.00],
+[1796838600000,72.00],
+[1796839200000,74.00],
+[1796839800000,75.00],
+[1796840100000,75.00],
+[1796840400000,75.00],
+[1796841000000,74.00],
+[1796841600000,74.00],
+[1796841900000,74.00],
+[1796842200000,74.00],
+[1796842800000,75.00],
+[1796843400000,75.00],
+]},G2:{BRV:[
+[1796802000000,0.31],
+[1796802600000,0.43],
+[1796803200000,0.13],
+[1796803800000,0.24],
+[1796804400000,0.39],
+[1796805000000,0.35],
+[1796805600000,0.40],
+[1796806200000,1.10],
+[1796806800000,0.64],
+[1796807400000,0.93],
+[1796808000000,0.87],
+[1796808600000,0.76],
+[1796809200000,0.79],
+[1796809800000,0.87],
+[1796810400000,1.36],
+[1796811000000,1.80],
+[1796811600000,1.07],
+[1796812200000,0.48],
+[1796812800000,0.47],
+[1796813400000,0.89],
+[1796814000000,1.08],
+[1796814600000,0.94],
+[1796815200000,0.60],
+[1796815800000,0.64],
+[1796816400000,0.52],
+[1796817000000,0.59],
+[1796817600000,0.72],
+[1796818200000,0.73],
+[1796818800000,1.06],
+[1796819400000,0.84],
+[1796820000000,1.35],
+[1796820600000,0.98],
+[1796821200000,0.98],
+[1796821800000,0.88],
+[1796822400000,1.30],
+[1796823000000,1.44],
+[1796823600000,0.74],
+[1796824200000,1.02],
+[1796824800000,1.18],
+[1796825400000,1.06],
+[1796826000000,0.90],
+[1796826600000,0.61],
+[1796827200000,0.78],
+[1796827800000,1.15],
+[1796828400000,1.47],
+[1796829000000,0.99],
+[1796829600000,0.90],
+[1796830200000,0.39],
+[1796830800000,0.27],
+[1796831400000,0.31],
+[1796832000000,0.26],
+[1796832600000,0.56],
+[1796833200000,0.62],
+[1796833800000,0.45],
+[1796834400000,0.58],
+[1796835000000,0.47],
+[1796835600000,0.51],
+[1796836200000,0.60],
+[1796836800000,0.87],
+[1796837400000,1.25],
+[1796838000000,0.55],
+[1796838600000,0.37],
+[1796839200000,0.47],
+[1796839800000,0.36],
+[1796840400000,0.64],
+[1796841000000,0.42],
+[1796841600000,0.37],
+[1796842200000,0.52],
+[1796842800000,0.43],
+[1796843400000,0.31],
+],PRV:[
+[1796803200000,20.00],
+[1796806800000,4.00],
+[1796810400000,22.00],
+[1796814000000,24.00],
+[1796817600000,20.00],
+[1796821200000,16.00],
+[1796824800000,14.00],
+[1796828400000,18.00],
+[1796832000000,18.00],
+[1796835600000,2.00],
+[1796839200000,6.00],
+[1796842800000,4.00],
+],MUV:[
+[1796803800000,0.60],
+[1796809800000,2.30],
+[1796827800000,2.30],
+[1796835600000,1.20],
+[1796839800000,1.10],
+]},G3:{GR:[
+[1796802000000,36.60],
+[1796802600000,50.50],
+[1796803200000,57.00],
+[1796803800000,71.00],
+[1796804400000,80.90],
+[1796805000000,99.00],
+[1796805600000,106.90],
+[1796806200000,140.20],
+[1796806800000,198.30],
+[1796807400000,147.20],
+[1796808000000,149.60],
+[1796808600000,147.40],
+[1796809200000,238.30],
+[1796809800000,252.20],
+[1796810400000,217.90],
+[1796811000000,280.00],
+[1796811600000,281.20],
+[1796812200000,199.60],
+[1796812800000,277.80],
+[1796813400000,201.80],
+[1796814000000,197.80],
+[1796814600000,309.20],
+[1796815200000,330.50],
+[1796815800000,352.30],
+[1796816400000,389.90],
+[1796817000000,398.80],
+[1796817600000,349.70],
+[1796818200000,339.50],
+[1796818800000,384.70],
+[1796819400000,374.80],
+[1796820000000,364.90],
+[1796820600000,365.90],
+[1796821200000,385.70],
+[1796821800000,297.80],
+[1796822400000,232.90],
+[1796823000000,158.30],
+[1796823600000,170.50],
+[1796824200000,215.40],
+[1796824800000,255.60],
+[1796825400000,242.10],
+[1796826000000,141.50],
+[1796826600000,60.90],
+[1796827200000,52.60],
+[1796827800000,46.50],
+[1796828400000,44.00],
+[1796829000000,34.80],
+[1796829600000,27.50],
+[1796830200000,18.70],
+[1796830800000,15.40],
+[1796831400000,12.70],
+[1796832000000,7.80],
+[1796832600000,5.00],
+[1796833200000,2.50],
+[1796833800000,0.50],
+[1796834400000,1.10],
+[1796835000000,0.50],
+[1796835600000,0.30],
+[1796836200000,0.20],
+[1796836800000,1.30],
+[1796837400000,1.70],
+[1796838000000,0.00],
+[1796838600000,0.20],
+[1796839200000,0.20],
+[1796839800000,0.20],
+[1796840400000,0.00],
+[1796841000000,0.70],
+[1796841600000,0.10],
+[1796842200000,0.30],
+[1796842800000,0.30],
+[1796843400000,0.30],
+],P:[
+[1796802000000,1018.30],
+[1796802600000,1018.40],
+[1796803200000,1018.40],
+[1796803800000,1018.40],
+[1796804400000,1018.40],
+[1796805000000,1018.30],
+[1796805600000,1018.30],
+[1796806200000,1018.30],
+[1796806800000,1018.30],
+[1796807400000,1018.30],
+[1796808000000,1018.30],
+[1796808600000,1018.30],
+[1796809200000,1018.30],
+[1796809800000,1018.30],
+[1796810400000,1018.30],
+[1796811000000,1018.20],
+[1796811600000,1018.10],
+[1796812200000,1018.00],
+[1796812800000,1017.80],
+[1796813400000,1017.60],
+[1796814000000,1017.50],
+[1796814600000,1017.40],
+[1796815200000,1017.30],
+[1796815800000,1017.10],
+[1796816400000,1017.00],
+[1796817000000,1016.90],
+[1796817600000,1016.80],
+[1796818200000,1016.70],
+[1796818800000,1016.50],
+[1796819400000,1016.40],
+[1796820000000,1016.30],
+[1796820600000,1016.10],
+[1796821200000,1016.00],
+[1796821800000,1016.00],
+[1796822400000,1015.90],
+[1796823000000,1015.70],
+[1796823600000,1015.60],
+[1796824200000,1015.40],
+[1796824800000,1015.40],
+[1796825400000,1015.20],
+[1796826000000,1015.20],
+[1796826600000,1015.10],
+[1796827200000,1015.10],
+[1796827800000,1015.00],
+[1796828400000,1015.10],
+[1796829000000,1015.10],
+[1796829600000,1015.10],
+[1796830200000,1015.00],
+[1796830800000,1015.00],
+[1796831400000,1014.90],
+[1796832000000,1014.80],
+[1796832600000,1014.80],
+[1796833200000,1014.70],
+[1796833800000,1014.60],
+[1796834400000,1014.60],
+[1796835000000,1014.60],
+[1796835600000,1014.50],
+[1796836200000,1014.50],
+[1796836800000,1014.50],
+[1796837400000,1014.40],
+[1796838000000,1014.40],
+[1796838600000,1014.40],
+[1796839200000,1014.50],
+[1796839800000,1014.40],
+[1796840400000,1014.30],
+[1796841000000,1014.30],
+[1796841600000,1014.20],
+[1796842200000,1014.10],
+[1796842800000,1014.10],
+[1796843400000,1014.10],
+]}};
+ ;      
+	 
+	 
+	 var limitP={'default':[600,1200],'02PDGR10':[950,1050],'02ULCN10':[950,1050],'02BAR010':[950,1050],'02HNOV10':[950,1050],'02CTNJ10':[880,980],'02NIKS10':[880,980],'02PLJV10':[880,980],'02KOLS10':[850,950],'02ZBLJ10':[800,900]};
+	 
+	 function calcPLimits ($s){
+		if(DataAll['G3']==undefined)	return;
+		const obj = DataAll['G3']['P'];
+		const keys = Object.keys(obj);
+		const values = keys.map(key => {
+		  return obj[key][1];
+		});
+		//console.log(values);
+		const max = Math.max.apply(null, values);
+		//console.log('max'); 
+		//console.log(max); 
+
+		const min = Math.min.apply(null, values);
+		//console.log('min'); 
+		//console.log(min); 
+				
+		if(limitP[$s]==undefined) limitP[$s]=limitP['default'];
+		if(min!=undefined && min!= NaN) limitP[$s][0]=min; 
+		if(max!=undefined && max!= NaN) limitP[$s][1]=max; 
+		 
+	 }
+	 
+	 calcPLimits( '02PDGR10');			
+		var markersPRV=[];
+		if(DataAll['G3']==undefined) {
+			DataAll['G3']={"GR":[],"P":[]};
+		}
+		else{
+			for( i=0; i< DataAll['G2']['PRV'].length; i++) {
+				var m= { 
+					type: "line", 
+					lineWidth: 0, 
+					placement: 'top',
+					label: {  
+						text: prvCode[(DataAll['G2']['PRV'][i][1]/2)],	  
+						color: 'transparent',  
+						'font-size': "16",  
+						'font-color': prvColor[(DataAll['G2']['PRV'][i][1]/2)],
+						'type': 'star',
+						//'backgroundImage':'http://195.66.163.15/img/triangle.gif', 
+						'background-fit': 'xy',  
+						size: 4,
+						//x: "100%",  
+						//y: "60%",  
+						height: "60%",  
+						width: "60%",	  
+						angle: 0,
+					},
+					labelPlacement: "opposite",
+					range: [DataAll['G2']['PRV'][i][0]],
+					valueRange: true,
+					};
+
+				markersPRV.push(m);
+	//			PRV[DataAll['G2']['PRV'][i][1]].push(DataAll['G2']['PRV'][i]);			 
+			}
+		}
+		
+		if(DataAll['G2']==undefined) {
+			DataAll['G2']={"BRV":[],"PRV":[],"MUV":[]};
+		}
+			
+			
+			
+	// ZA PRVI GRAFIK
+     var myConfig = {
+	 gui:{
+	  contextMenu: {
+      customItems: [
+        {
+          text: 'Data Table 24h format',
+          function: 'DataTable24h(1)',
+          id: 'DataTable2'
+        },
+		{
+			text: 'Save CSV 24h format',
+			function: 'SaveDataAsFile(1,"Glavna_PDGR01_")',
+			id: 'DataAsFile'
+		}
+      ]
+    },
+    behaviors:[ //default contextMenu behaviors
+        { id: "Reload", enabled:"none" },
+        { id: "DownloadCSV", enabled:"none" },
+        { id: "DownloadPDF", enabled: "none"},
+        { id: "DownloadSVG",enabled: "none"},
+        { id: "DownloadXLS",enabled: "none"},
+        { id: "Print", enabled: "all"},
+        { id: "ViewSource", enabled: "none" },
+        { id: "ViewDataTable", enabled: "none" },
+		{ id: "About ZingChart" /* removed with licensing*/ },
+		{ id: 'DataTable2', enabled: 'all' },
+		{ id: 'DataAsFile',  enabled: 'all'}
+      ] 
+	},
+  	 type: "mixed",
+	 utc: true,
+	 timezone: time_zone,
+	 legend: {
+		"margin-top": '0',
+		"margin-right": '0',
+		y: "0",
+	  },
+	 "title":{
+            "text": "Podgorica",
+            "position":"0% 0%",
+            "margin-top":5,
+            "margin-right":0,
+            "margin-left":0,
+            "margin-bottom":5,
+            fontWeight : "normal",
+            fontStyle : 'italic'
+        },
+	 "scale-x": {
+		//"min-value":1388534400000,"step":"30minute",
+		"transform": {
+		  "type":"date",
+		  "all":"%d.%m.%Y<br>%H:%i"  //"%m/%d/%Y<br>%h:%i:%s:%q %A"  
+		},
+		zooming: true,
+		"item":{"font-size":11}
+	} ,
+    "scale-y":{ // H
+		"format":"%v",
+		"guide":{
+		  "line-style":"solid"
+		},
+		"item":{ //font za skalu
+		  "font-size":10
+		}
+    },
+	  "scale-y-2": { // RR
+	    //"labels": [0,1,2,3,4,5,6,7,8,9,10],
+		// "values": [0,1,2,3,4,5,6,7,8,9,10],
+		"format":"%v",
+		"item":{
+		  "font-size":10
+		}
+	  },
+	  "scale-y-3": { // T
+		"format":"%v°C",
+		//"values": -10,50,
+		"guide":{
+		  "line-style":"solid"
+		},
+		"item":{
+		  "font-size":10
+		}
+	  },
+	  "crosshair-x":{
+		"plot-label":{
+		  "multiple":true,
+		  "font-size": 14
+		},
+		scaleLabel:{ 
+			"alpha": 1,
+			//"visible": false
+//			text:"%i<br>%scale-label"
+		}
+	  },
+	  "plot":{
+		"tooltip":{
+		  "visible": true
+		}
+	  },
+	  "csv": {
+		   //"separator":",",
+			"vertical-labels":true,
+			"smart-scales":true
+			//"row-separator":"_",
+	  },
+	  "series": []
+	};
+
+	zingchart.render({
+      id: 'myChart',
+      data: myConfig,
+      height: "100%",
+      width: "100%" //,
+	  //title: "lala"
+    });
+
+	// ZA DRUGI GRAFIK
+    var myConfigII = {
+  	 type: "mixed",
+	 "utc": true,
+     "timezone": time_zone,
+	 legend: {
+		"margin-top": '40',
+		"margin-right": '3%',
+		"layout": "1x3",
+		"width": "95%",
+	 },
+	 "title":{
+            "text": "Podgorica",
+            "position":"0% 0%",
+            "margin-top":'5',
+			fontWeight : "normal",
+            fontStyle : 'italic',
+	 },
+	 plotarea: {
+		'margin-top': "80",
+	},
+	 gui:{
+	  contextMenu: {
+      customItems: [
+        {
+          text: 'Data Table 24h format',
+          function: 'DataTable24h(2)',
+          id: 'DataTable2'
+        },
+		{
+			text: 'Save CSV 24h format',
+			function: 'SaveDataAsFile(2,"Glavna_PDGR01_")',
+			id: 'DataAsFile'
+		}
+      ]
+    },	 
+    behaviors:[ //default contextMenu behaviors
+        { id: "Reload", //built-in id
+          enabled:"all" //sets visibility to show 
+        },
+        { id: "DownloadCSV", enabled:"none" },
+        { id: "DownloadPDF", enabled: "none"},
+        { id: "DownloadSVG",enabled: "none"},
+        { id: "DownloadXLS",enabled: "none"},
+        { id: "Print", enabled: "all"},
+        { id: "ViewSource", enabled: "none" },
+        { id: "ViewDataTable", enabled: "none" },
+		{ id: "About ZingChart" /* removed with licensing*/},
+		{ id: "DataTable2", enabled: "all" },
+		{ id: "DataAsFile", enabled: "all" },
+	  ] 
+	},
+	 "scale-x": {
+		"transform": {
+		  "type":"date",
+		  "all":"%d.%m.%Y<br>%H:%i"  //"%m/%d/%Y<br>%h:%i:%s:%q %A"  
+		},
+		markers: markersPRV,
+		zooming: true,
+		"item":{
+		//	"font-size":11,
+          flat: false,
+          cursor: 'hand'
+        }
+	} ,
+    "scale-y":{ // BRV MUV 
+		"format":"%v",
+		"min-value": 0,
+		"item":{
+		  "font-size":10
+		},
+    },
+	  "scale-y-2": { // PRV
+		"format":"%v",
+		"item":{
+		  "font-size":10
+		},
+	  },
+	  //sta se pojavi na hover
+	  "crosshair-x":{
+		  "exact": true,
+		"plot-label":{
+		  "multiple": true,
+		  
+		  "font-size": 14
+		}
+	  },
+	  "plot":{
+		"tooltip":{
+		  "visible": true
+		},
+	  },
+	  "utc": true,
+	  "timezone": time_zone,
+	  "csv": {
+		"vertical-labels":true,
+		"smart-scales":true
+	  },
+	  "series": []
+	};
+
+	zingchart.render({
+      id: 'myChartII',
+      data: myConfigII,
+      height: "100%",
+      width: "100%" 
+    });
+
+// ZA TRECI GRAFIK
+     var myConfigIII = {
+	 gui:{
+	  contextMenu: {
+      customItems: [
+        {
+          text: 'Data Table 24h format',
+          function: 'DataTable24h(3)',
+          id: 'DataTable2'
+        },
+		{
+			text: 'Save CSV 24h format',
+			function: 'SaveDataAsFile(3,"Glavna_PDGR01_")',
+			id: 'DataAsFile'
+		}
+      ]
+    },	 
+    behaviors:[ //default contextMenu behaviors
+        { id: "Reload", //built-in id
+          enabled:"all" //sets visibility to show 
+        },
+        { id: "DownloadCSV", enabled:"none" },
+        { id: "DownloadPDF", enabled: "none"},
+        { id: "DownloadSVG",enabled: "none"},
+        { id: "DownloadXLS",enabled: "none"},
+        { id: "Print", enabled: "all"},
+        { id: "ViewSource", enabled: "none" },
+        { id: "ViewDataTable", enabled: "none" },
+		{ id: "About ZingChart" /*removed with licensing*/ },
+		{ id: "DataTable2", enabled: "all" },
+		{ id: "DataAsFile", enabled: "all" },
+      ] 
+	},
+  	 type: "mixed",
+	 legend: {
+		"margin-right":0, 
+		"margin-top":0 
+	 },
+	 "title":{
+            "text": "Podgorica",
+            "position":"0% 0%",
+            "margin-top":5,
+            "margin-right":0,
+            "margin-left":0,
+            "margin-bottom":5,
+            fontWeight : "normal",
+            fontStyle : 'italic'
+        },
+	 "scale-x": {
+		//"min-value":1388534400000,"step":"30minute",
+		"transform": {
+		  "type":"date",
+		  "all":"%d.%m.%Y<br>%H:%i"  //"%m/%d/%Y<br>%h:%i:%s:%q %A"  
+		},
+		zooming: true,
+		"item":{"font-size":11}
+	} ,
+    "scale-y":{ // P
+		"format":"%v",
+		"min-value": (limitP['02PDGR10']==undefined? limitP['default'][0]: limitP['02PDGR10'][0]),
+		"max-value": (limitP['02PDGR10']==undefined? limitP['default'][1]: limitP['02PDGR10'][1]),
+		
+		"guide":{
+		  "line-style":"solid"
+		},
+		"item":{ //font za skalu
+		  "font-size":10,
+		  "auto-fit": true,
+		}
+	},
+	  "scale-y-2": { // GR
+		"format":"%v",
+		"guide":{
+		  "line-style":"solid"
+		},
+		"item":{
+		  "font-size":10
+		},
+		"visible":true
+	  },
+	  "crosshair-x":{
+		"plot-label":{
+		  "multiple":true,
+		  "font-size": 14,
+		 "tooltip":{  "visible": true}
+		}
+	  },
+	  "plot":{
+		"tooltip":{
+		  "visible": true
+		}
+	  },
+	  "utc": true,
+	  "timezone": time_zone,
+		  "csv": {
+		   //"separator":",",
+			"vertical-labels":true,
+			"smart-scales":true
+			//"row-separator":"_",
+		  },
+		  "series": []
+		};
+
+	zingchart.render({
+      id: 'myChartIII',
+      data: myConfigIII,
+      height: "100%",
+      width: "100%" 
+    });
+	/* KREIRANJE  NIZOVA PODATAKA*/
+  //  function reqListener() {
+      //console.log('----String text----\n\n', this.responseText);
+    //  var arrayOfRows = this.responseText.split('\n');
+      var seriesArray = [];
+	  var IIseriesArray = [];
+	  var IIIseriesArray = [];
+
+      
+
+	  
+	  
+	  // za prvi grafik
+
+
+      seriesArray[0] = { //T
+		type: "line",
+		"line-color": "red",
+        "line-width": 1,
+		"marker": {
+		  "background-color": "red",
+			size: 2
+		},
+		text: "Temperatura (°C)", 
+		scales:"scale-x,scale-y-3",
+		values: DataAll['G1']['T']
+      };
+      seriesArray[1] = {//H
+        type: "line",
+		"line-color": "blue",		
+        "line-width": 1,
+		"marker": {size: 0,"visible": false	},
+		text: "Vlaga (%)",
+		scales:"scale-x,scale-y",
+        values: DataAll['G1']['H']
+	  };
+	  
+	  
+	  
+
+	  
+	
+	  //
+	  // za drugi grafik
+      IIseriesArray[0] = { // BRV
+	    type: "line",
+		"line-color": "blue",
+        "line-width": 1,
+		"marker": {size: 3},
+        text: "Brzina vjetra (m/s)",
+		scales:"scale-x,scale-y",
+        values: DataAll['G2']['BRV']
+      };
+	  /*
+      IIseriesArray[1] = { // MUV
+	     type: "line",
+		"line-color": "red",
+        "line-width": 1,
+		"line-style": "dashed",
+		"marker": {size: 4,
+		type:"diamond"},
+        text: "Maksimalni udar (m/s)", //arrayOfRows[0][7],
+		scales:"scale-x,scale-y",
+        values: DataAll['MUV']//Data['G2']['MUV']
+      };
+	  */
+	  IIseriesArray[1] = {//RR
+	    type: "bar",
+		"background-color": "yellowgreen",
+        text: "Padavine (mm)", 
+		scales:"scale-x,scale-y",
+        values:DataAll['G1']['RR']
+      };
+	  
+	  IIseriesArray[2]= { // PRV - N
+		type: "line",
+		"line-color": "purple",
+		"line-width": 0,
+		"line-style": "dotted",
+		"marker": {size: 2,
+		"background-color":"purple",
+		//,type:"diamond"  
+		},
+		text: "Smjer vjetra", 
+		scales:"scale-x,scale-y-2",
+        values: DataAll['G2']['PRV'],
+};
+	
+
+
+
+	  // za treci grafik
+       IIIseriesArray[0] = { //GR
+        type: "area",
+		"line-color": "orange",
+        "line-width": 1,
+		"background-color": "orange #ff9966",
+		"marker": {"visible": false},
+        //"marker": {"background-color": "orange",size: 2},
+		text: "Insolacija (W/m2)",//arrayOfRows[0][3],
+		scales:"scale-x,scale-y-2",
+        values: DataAll['G3']['GR']
+
+      };
+      IIIseriesArray[1] = {//P
+        type: "line",
+		"line-style": "solid", //"dashed",
+		"line-color": "blue",
+        "line-width": 1,
+		"marker": {"visible": false}, //"background-color": "#369",size: 0,
+		text: "Pritisak (hPa)", //arrayOfRows[0][4],
+		scales:"scale-x,scale-y",
+        values: DataAll['G3']['P']
+      };
+
+	  
+
+      // load data into chart
+      zingchart.exec('myChart', 'setseriesdata', {
+        data: seriesArray
+      });
+	// ZA DRUGI GRAFIK
+	zingchart.exec('myChartII', 'setseriesdata', {
+        data: IIseriesArray
+      });
+
+	// ZA TRECI GRAFIK
+	zingchart.exec('myChartIII', 'setseriesdata', {
+        data: IIIseriesArray
+      });	  
+	  
+		
+		
+ </script>
+
+
+
+
+</div>
+	

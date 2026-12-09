@@ -1,0 +1,520 @@
+
+<html>
+<head>
+    <meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="/css/bootstrap/bootstrap.min.css">
+	
+	<!-- LEAFLET -->
+	<link rel="stylesheet" href="/leaflet/leaflet.css" >
+	<script src="/leaflet/leaflet.js"></script>
+	
+	<link rel="stylesheet prefetch" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.2/css/font-awesome.min.css">
+	
+	<script>
+			function onMyFrameLoad(e) {
+			document.getElementById('filter-with-map-wrapper').classList.remove('noclick');
+			e.style.height='auto';
+			e.style.width='100%';
+			
+			e.contentWindow.document.body.style.height='auto';
+			
+			var height=e.contentWindow.document.body.scrollHeight+50;
+			e.style.height=height+'px';
+			
+			var width=e.contentWindow.document.body.scrollWidth;
+			e.style.width=width+'px';
+			
+			setTimeout(function(){ 
+				height=e.contentWindow.document.body.scrollHeight+50;
+				e.style.height=height+'px';		
+			}, 1000);
+		}
+	</script>
+	
+</head>
+<body>
+<style>
+html{
+	text-align: center;
+	padding: 0.5rem;
+	height: 1380px;
+}
+body{
+	margin: auto;
+}
+
+.filter-with-map-wrapper div.row {
+    margin: 0;
+}
+
+.filter-wrapper{
+	width: 100%;
+	text-align: center;
+	padding: 0;
+	width: 100%;
+	text-align: center;
+	border-bottom: 1px solid lightgray;
+	border-top: 3px solid lightgray;
+	background: #f2f2f2;
+	
+}
+.filter-content{
+	max-width: 1200px;
+	margin: auto;
+}
+#form-filter div {
+	padding: 0 1px;
+}
+#form-filter select {
+    width: 100%;
+    height: 80%;
+    margin: 0.3rem;
+	min-width: 60px;
+}
+#form-filter{
+    margin-bottom: 0;
+    padding-bottom: 3px;
+}
+#form-filter button {
+	background: #56423d;
+	color: white;
+	font-size: small;
+	padding: 0.5rem;
+}
+.graph-with-map-content {
+    padding: 0;
+	padding-top: 1rem;
+}
+
+.graph-container {
+    padding: 0;
+}
+
+#aws-graph {
+	max-width: 100%;
+	width: 99%!important;
+	border: none;
+	overflow:scroll;
+}
+
+				
+</style>
+
+      <div id="filter-with-map-wrapper" class="filter-with-map-wrapper">
+		<div class="row">
+			<div class="filter-wrapper">
+			  <!-- div class="switch sidebar-switch on">
+				<span></span>
+			  </div -->
+				<!-- label><span>Hide</span> Filter</label -->
+				<div class="filter-content">
+		  
+					<form id="form-filter" action="" method="GET">
+						<div class="col col-sm-1" >
+						</div>
+
+						
+						<div id="station-type" class="col col-sm-3 form-filter-dropdown category">
+							<select id="vrsta" name="vrsta" class="selectpicker" onchange="document.getElementById('stanice').value=''; document.getElementById('form-filter').submit();">
+								<option value="" selected>Sve vrste</option>
+								<option value="glavna" >Glavne</option>
+								<option value="klimatoloska" >Klimatološke</option>
+								<option value="padavinska" >Padavinske</option>
+								<!-- option value="synop" >Synop</option -->
+							  </select>
+							 
+						</div>
+						
+						<div class="col  col-sm-3 form-filter-dropdown location">
+						  <select id="stanice"  name="stanica" class="selectpicker"  onchange="document.getElementById('form-filter').submit();">
+							<option value="" selected>Sve stanice</option>
+						  </select> 
+						</div>
+						
+						<div class="col  col-sm-3 form-filter-dropdown location">
+						  <select id="vrijeme" name="vrijeme" class="selectpicker" onchange="document.getElementById('form-filter').submit();">
+							<option value="24h" >24-h (srednje 10-min vrijednosti)</option>
+							<option value="12d" >7-dana (srednje satne vrijednosti)</option>
+						  </select>
+						</div>
+						<br>
+						<br>
+						<div class="col col-sm-1 form-filter">
+							<button id="btn-reset" class="btn btn-light" type="submit" name="reset" value="reset" style="">Reset</button>
+						</div>
+						</form>
+					</div> <!-- end of filter-content-->
+				</div> <!--  end of filter-wrapper -->
+          </div> <!-- end of row -->
+		  
+         
+	  <div id="graph-with-map-content" class="row graph-with-map-content">
+		<div class="graph-container col-lg-8 col-md-8 col-sm-12">
+			  <iframe id="aws-graph" name="aws-graph" onload="onMyFrameLoad(this);" style="display: none;" src=""> </iframe>
+				
+			  <style>
+				.aws-table {
+					overflow-x: scroll; 
+					font-size: small;
+					width: 100%;			
+				}
+				.aws-table tbody tr:hover {
+					cursor: pointer;
+					background: #006eb4!important;
+					color: white;
+				}
+				.aws-table td, .aws-table th {
+					padding: 1vw;
+				}
+				.rotateWind {
+					-webkit-transform: rotate(135deg) var(--direction);
+					-moz-transform: rotate(135deg) var(--direction);
+					-ms-transform: rotate(135deg) var(--direction);
+					-o-transform: rotate(135deg) var(--direction);
+					transform: rotate(135deg) var(--direction);
+					
+					font-size:larger;
+					margin: 0 5px;
+				}
+				.showOnMobile {
+					display: none!important;
+				}
+				@media only screen and (max-width: 769px) {			
+					#map-area {	display: none;}
+					.showOnMobile { 	display: block!important;}
+				}
+
+			</style>
+			<div id="lastData-div">
+			<p style="text-align: center; color: darkred; padding: 0; margin: 0 0 5px 0;    border-bottom: 2px solid #ceabac;" hidden></p>
+			<h5> &nbsp; Najsvježiji podaci:</h5>
+			<table id="lastDataAws" class="table table-striped aws-table" >
+				<colsgroup>
+					<col id="station"></col><col id="date" width="20%"></col> <col id="T"></col> <col id="RR"></col> <col id="BRV-PRV-MUV"></col>
+				</colsgroup>
+				<thead>
+					<tr id="lastData-header">
+						<th>Stanica</th> <th>Datum</th><th>Termin</th> <th alt="Temperature" style="text-align: right;">T °C</th> <th alt="Precipitation"  style="text-align: right;">RR (mm)</th><th alt="Wind AVG / MAX"  style="text-align: right;">Vjetar (m/s) / Udar</th> 
+					</tr>
+				</thead>
+				<tbody id="lastData-tbody">  
+					
+					
+					
+				</tbody>
+			</table>	
+				
+					<script>
+					var posljednje={"glavna":[ ["02BAR010","glavna","Bar","27.11.2026 09:40","16.50","0.00","1.30","14",""], ["02BERA20","glavna","Berane","27.11.2026 09:00","4.90","0.00","0.40","26","1.00"], ["02CTNJ10","glavna","Cetinje","27.11.2026 09:30","9.40","0.00","0.60","12",""], ["02HNOV10","glavna","Herceg Novi","27.11.2026 09:30","14.50","0.00","0.10","22",""], ["02KOLS10","glavna","Kolašin","27.11.2026 09:40","8.10","0.00","0.30","18",""], ["02NIKS10","glavna","Nikšić","27.11.2026 09:40","9.90","0.00","1.60","12",""], ["02PDGR10","glavna","Podgorica","27.11.2026 09:40","12.80","0.00","0.40","32",""], ["02PLJV10","glavna","Pljevlja","27.11.2026 09:40","9.60","0.00","0.40","24",""], ["02ULCN10","glavna","Ulcinj","27.11.2026 09:40","16.40","0.00","2.40","20",""], ["02ZBLJ10","glavna","Žabljak","27.11.2026 09:40","5.10","0.00","1.40","2",""], ] , "klimatoloska":[ ["02BIST20","klimatološka","Bistrica","27.11.2026 09:00","8.60","0.00","4.20","4","5.10"], ["02BOAN30","klimatološka","Boan","27.11.2026 09:00","5.79","","","",""], ["02BPLJ20","klimatološka","Bijelo Polje","27.11.2026 09:00","6.68","","","",""], ["02BUDV20","klimatološka","Budva","27.11.2026 09:00","15.48","","","",""], ["02CRKV30","klimatološka","Crkvice","26.11.2026 21:00","10.09","","","",""], ["02DANL20","klimatološka","Danilovgrad","27.11.2026 09:00","11.70","0.15","","",""], ["02DDOB30","klimatološka","Donja Dobrilovina","27.11.2026 09:00","5.53","","","",""], ["02GOBU30","klimatološka","Gornja Bukovica","27.11.2026 09:00","5.55","","","",""], ["02GRAD30","klimatološka","Gradac","27.11.2026 09:00","5.28","","","",""], ["02IVKO30","klimatološka","Ivanova korita","27.11.2026 09:00","6.43","0.00","","",""], ["02KOSA30","klimatološka","Kosanica","27.11.2026 09:00","7.61","","","",""], ["02KOVR30","klimatološka","Kovren","27.11.2026 09:00","7.79","0.00","","",""], ["02LKOT20","klimatološka","Luka Kotor","27.11.2026 09:06","13.80","","1.20","","2.40"], ["02MAMO30","klimatološka","Manastir Morača","27.11.2026 09:00","9.47","","","",""], ["02MATE30","klimatološka","Matesevo","27.11.2026 09:00","7.74","0.00","","",""], ["02MOKR30","klimatološka","Mokro","27.11.2026 09:00","7.68","","","",""], ["02NJGV30","klimatološka","Njegovuđa","27.11.2026 09:00","5.92","","","",""], ["02PLZN20","klimatološka","Pluzine","27.11.2026 09:00","8.68","0.00","1.10","18","2.80"], ["02POSC30","klimatološka","Pošćenje","27.11.2026 09:00","6.80","","","",""], ["02SCPO30","klimatološka","Šćepan Polje","27.11.2026 09:00","6.75","","","",""], ["02STAB30","klimatološka","Stabna","27.11.2026 09:00","8.12","","","",""], ["02STIT30","klimatološka","Štitarica","27.11.2026 09:00","8.43","","","",""], ["02UBLI20","klimatološka","Ubli","27.11.2026 09:00","10.87","","","",""], ["02VELK30","klimatološka","Velika","27.11.2026 09:00","6.25","","","",""], ["02VELM20","klimatološka","Velimlje","27.11.2026 09:00","7.50","0.00","0.80","24","1.20"], ["02VIRP20","klimatološka","Virpazar","27.11.2026 09:00","12.90","0.00","","",""], ] , "padavinska":[ ] 
+};
+					var table_inner="";
+					
+					var v_arr=["glavna","klimatoloska","padavinska"];
+					for(j=0; j<v_arr.length;j++){
+						var v=v_arr[j];
+
+						for(i=0; i<posljednje[v].length;i++){
+							table_inner+="<tr onmouseover=\"highlight_marker('"+posljednje[v][i][0]+"');\" onmouseleave=\" highlight_marker_off('"+posljednje[v][i][0]+"');\" onclick=\" markers['"+posljednje[v][i][0]+"']._icon.click();\"><td>"+posljednje[v][i][2]+"</td><td>"+posljednje[v][i][3].split(" ")[0]+"</td><td>"+posljednje[v][i][3].split(" ")[1].substr(0,5)+'</td><td style="text-align: right;">'+parseFloat(posljednje[v][i][4]).toFixed(1)+'</td> <td style="text-align: right;">'+posljednje[v][i][5]+'</td> <td style="text-align: right;">'+posljednje[v][i][6]+'<i class="fa fa-location-arrow rotateWind" style="--direction: rotate('+Math.round(posljednje[v][i][7]*11.25)+'deg);'+(posljednje[v][i][7]==""?"color: transparent;":"")+'"></i>'+posljednje[v][i][8]+'</td></tr>';
+												
+						}
+						table_inner+="<tr style=\"background: white!important;\"> <td></td><td></td><td></td><td></td><td></td><td></td></tr>";
+					}
+					document.getElementById('lastData-tbody').innerHTML=table_inner;
+					
+					</script>
+
+			<div style="padding:10px;">
+			<h5> Pojašnjenja</h5>
+				<table class="table" style="background: #f2f2f2;">
+				
+				<tbody>
+				<tr><td colspan="2">Podaci sa glavnih stanica stižu svakih 10, sa klimatoloških svakih 15 minuta ili na svaki sat, a sa padavinskih na sat</td></tr>
+				<tr><td><b>T °C </b>: </td><td>Srednja 10 ili 15-minutna temperatura</td></tr>
+				<tr><td><b>RR (mm)</b>:  </td><td>Kolicina 10 ili 15-minutnih padavina </td></tr>
+				<tr><td><b>Vjetar (m/s)/ Max </b>:  </td><td>Srednja 10-minutna brzina / Najjači udar</td></tr>
+				<tr><td><b>Smjer</b> :</td><td>
+					<span style="border-bottom: 1px solid black; margin:0 5px;"><i class="fa fa-location-arrow rotateWind" style="--direction:rotate(0);"></i></span>Sjever
+					<span style="border-left: 1px solid black; margin:0 5px;"><i class="fa fa-location-arrow rotateWind" style="--direction:rotate(90deg);"></i></span>Istok
+					<span style="border-top: 1px solid black; margin:0 5px;"><i class="fa fa-location-arrow rotateWind" style="--direction:rotate(180deg);"></i></span>Jug
+					<span style="border-right: 1px solid black; margin:0 5px;"> <i class="fa fa-location-arrow rotateWind" style="--direction:rotate(-90deg);"></i></span>Zapad
+				  </td>
+				  </tr>
+				  </tbody></table>
+			</div>
+		</div>
+
+			</div>
+		  <div class="col-lg-4 col-md-4 col-sm-12">
+		  <button class="btn btn-dark showOnMobile" style="width:100px" onclick="if(document.getElementById('map-area').style.display=='none') document.getElementById('map-area').style.display='initial'; else document.getElementById('map-area').style.display='none';">Mapa</button>
+				
+
+				<div id="map-area">
+					<div id="map-leaf" style="width: 100%; height: 600px"></div>
+				</div>
+				<style>
+					.notActive {
+						opacity: 0.2!important;
+					}
+				</style>
+								
+				<script>
+					var map = L.map('map-leaf').setView([42.7413, 19.2701], 8);
+					var markers={};
+					
+					L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+					attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> \
+contributors'
+					}).addTo(map);
+					
+					var glavna = L.divIcon({className: 'my-div-main-icon'});
+					var klimatoloska = L.divIcon({className: 'my-div-climate-icon'});
+					var padavinska = L.divIcon({className: 'my-div-prec-icon'});
+					var automatska = L.divIcon({className: 'my-div-aws-icon'});
+					//var synop = automatska;
+					var icon=L.divIcon({className: 'my-div-climate-icon'});
+					var icons={'glavna': glavna, 'klimatološka': klimatoloska, 'klimatoloska': klimatoloska, 'padavinska': padavinska, 'automatska':automatska, 'glavna-automatska': glavna, 'aerodrom': klimatoloska };
+				var stanice=[ ["02BAR010",13461,  42.10563,  19.08956,    5.70,"Bar","glavna", 1],
+ ["02BERA20",13467,  42.84595,  19.88068,  691.00,"Berane","glavna", 1],
+ ["02BIST20","-",  42.99750,  19.43747,  810.00,"Bistrica","klimatološka", 1],
+ ["02BOAN30","-",  42.94199,  19.21188, 1000.00,"Boan","klimatološka", 1],
+ ["02BPLJ20",13708,  43.03469,  19.74210,  606.00,"Bijelo Polje","klimatološka", 1],
+ ["02BUDV20","-",  42.29074,  18.83844,    2.00,"Budva","klimatološka", 1],
+ ["02CRKV30","-",  42.57185,  18.63461,"","Crkvice","klimatološka", 1],
+ ["02CTNJ10",13460,  42.38416,  18.92517,  640.00,"Cetinje","glavna", 1],
+ ["02DANL20","-",  42.55046,  19.10792,   53.00,"Danilovgrad","klimatološka", 1],
+ ["02DDOB30","-",  43.02478,  19.39594,  760.00,"Donja Dobrilovina","klimatološka", 1],
+ ["02DPLJ20","-",  42.86634,  19.31355,  650.00,"Dragovica polje","klimatološka", 1],
+ ["02GOBU30","-",  43.03870,  19.13738, 1380.00,"Gornja Bukovica","klimatološka", 1],
+ ["02GRAD30","-",  43.39585,  19.15309,  700.00,"Gradac","klimatološka", 1],
+ ["02HNOV10","-",  42.45971,  18.50927,   60.00,"Herceg Novi","glavna", 1],
+ ["02IVKO30","-",  42.38019,  18.83582,"","Ivanova korita","klimatološka", 1],
+ ["02KOLS10",13465,  42.82617,  19.51590,  944.00,"Kolašin","glavna", 1],
+ ["02KOSA30","-",  43.19688,  19.32025, 1320.00,"Kosanica","klimatološka", 1],
+ ["02KOVR30","-",  43.18931,  19.57089, 1050.00,"Kovren","klimatološka", 1],
+ ["02KUKO30","-",  42.48223,  19.51328,"","Kučka korita","klimatološka", 1],
+ ["02LKOT20","-",  42.42623,  18.76643,"","Luka Kotor","klimatološka", 1],
+ ["02MAMO30","-",  42.76685,  19.39146,"","Manastir Morača","klimatološka", 1],
+ ["02MATE30","-",  42.76062,  19.55587,  990.00,"Matesevo","klimatološka", 1],
+ ["02MOKR30","-",  42.93804,  19.07239, 1050.00,"Mokro","klimatološka", 1],
+ ["02NIKS10",13459,  42.76681,  18.95288,  647.00,"Nikšić","glavna", 1],
+ ["02NJGV30","-",  43.12206,  19.22277, 1315.00,"Njegovuđa","klimatološka", 1],
+ ["02PDGR10",13463,  42.43648,  19.27199,   49.00,"Podgorica","glavna", 1],
+ ["02PLJV10",13363,  43.35028,  19.35750,  784.00,"Pljevlja","glavna", 1],
+ ["02PLZN20",13707,  43.15748,  18.84515,  780.00,"Pluzine","klimatološka", 1],
+ ["02POSC30","-",  42.97496,  19.07436, 1020.00,"Pošćenje","klimatološka", 1],
+ ["02SCPO30","-",  43.34763,  18.84454,  466.00,"Šćepan Polje","klimatološka", 1],
+ ["02STAB30","-",  43.16354,  18.75450,  780.00,"Stabna","klimatološka", 1],
+ ["02STIT30","-",  42.91682,  19.52225, 1050.00,"Štitarica","klimatološka", 1],
+ ["02UBLI20","-",  42.49480,  19.38612,"","Ubli","klimatološka", 1],
+ ["02ULCN10",13562,  41.91660,  19.25293,   29.00,"Ulcinj","glavna", 1],
+ ["02VELK30","-",  42.66445,  19.95465, 1200.00,"Velika","klimatološka", 1],
+ ["02VELM20","-",  42.82194,  18.63389,  812.00,"Velimlje","klimatološka", 1],
+ ["02VIRP20","-",  42.23941,  19.08301,   14.00,"Virpazar","klimatološka", 1],
+ ["02ZBLJ10",13361,  43.15576,  19.12174, 1450.00,"Žabljak","glavna", 1],
+
+];
+				var select=document.getElementById("stanice");
+				
+				
+				
+				for(i=0; i<stanice.length; i++){
+					var $row=stanice[i];
+					if(isNaN($row[2])==false && isNaN($row[3])==false) {
+						if($row[6]!="" ) 
+							icon=icons[$row[6]];
+						else  
+							icon=klimatoloska;
+							
+							
+						if( (("").length>0 && ($row[6].replace("š","s")=="")) ||((("").length==0) ) ) {
+
+							var lat=($row[2]=="" ? '-' : $row[2].toFixed(6));
+							var lng=($row[3]=="" ? '-' : $row[3].toFixed(6));
+							
+							if($row[7]==1)
+							{
+								
+								var marker= L.marker([$row[2],$row[3]], {icon: icon}).addTo(map);
+								marker.bindTooltip("<div><form action=''"+$row[0]+"><h4>"+$row[5]+"</h4><p><b>lat:</b>"+lat+"<br><b>lng:</b>"+lng+"<br><b>alt:</b>"+($row[4]=="" ? '-' : $row[4].toFixed(0))+"m<br><b>vrsta:</b>"+$row[6]+"</form></div> ");
+								
+								marker._icon.id=$row[0];
+								marker._icon.name=$row[5];
+								marker._icon.vrsta=$row[6];
+								
+								marker.on("click",function(event){
+									document.getElementById("filter-with-map-wrapper").classList.add("noclick");
+									document.getElementById("lastData-div").style.display="none";
+									document.getElementById("aws-graph").style.display="";
+									document.getElementById("aws-graph").src = "aws-graph.php?v="+this._icon.vrsta+"&s="+this._icon.id+"&name="+this._icon.name+"&p=&d=";
+								});
+								
+								var option = "";
+								
+								option = document.createElement( "option" );
+								option.value = $row[0]; 
+								option.text =  $row[5];
+								option.selected=(""==$row[0]) ? true : "";
+								select.add( option );
+						
+							}
+							else {
+								var marker= L.marker([$row[2],$row[3]], {icon: icon}).addTo(map);
+								
+								marker._icon.classList.add("notActive");
+								
+								marker.bindTooltip("<div><h4>"+$row[5]+"</h4><p><b>lat:</b>"+lat+"<br><b>lng:</b>"+lng+"<br><b>alt:</b>"+($row[4]=="" ? '-' : $row[4].toFixed(0))+"m<br><b>vrsta:</b>"+$row[6]+ "<br><span style=\"color:red\">NIJE U FUNKCIJI</span></div>");
+							}
+							
+							markers[$row[0]]=marker;
+
+						}
+					}
+				}				
+				
+			</script>
+			<style>
+
+				.my-div-main-icon {
+					background: red;
+					padding: 0.5em;
+					opacity: 0.6;
+					z-index: 510!important;
+				}
+				.my-div-aws-icon {
+					background: yellow;
+					opacity: 0.5;
+					padding: 0.2em;
+					z-index: 520!important;
+				}
+				
+				.my-div-climate-icon {
+					background: blue;
+					padding: 0.12em;
+					z-index: 530!important;
+					border-radius: 100%;
+				}
+				.my-div-prec-icon {
+					background: green;
+					opacity: 0.6;
+					border-radius: 100%;
+					z-index: 540!important;
+				}
+				
+				.highlighted {
+					background: yellow;
+					padding: 0.75rem;
+				}
+				#form-filter {
+					
+					display: flex;
+				}
+				.noclick {
+					pointer-events: none;
+					pointer-events: none;
+					background: url(https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif);
+					background-repeat: no-repeat;
+					background-position: top;
+					
+				}
+				
+				.showOnMobile {
+					display: none!important;
+				}
+				@media only screen and (max-width: 769px) {			
+					#map-area {	display: none;}
+					.showOnMobile { 	display: block!important;}
+				}
+			</style>
+			
+			
+		  </div>
+	</div>
+		 
+
+
+		 
+		  
+         
+
+        </div>
+
+
+        </div>
+      </div>
+    </div>
+    <!-- Job Listing End -->
+
+		
+
+<script>
+		
+		
+		
+		function onMyFrameLoad2(e) {
+			document.getElementById('filter-with-map-wrapper').classList.remove('noclick');
+			e.style.height='auto';
+			e.style.width='100%';
+			
+			e.contentWindow.document.body.style.height='auto';
+			
+			var height=e.contentWindow.document.body.scrollHeight+50;
+			e.style.height=height+'px';
+			
+			var width=e.contentWindow.document.body.scrollWidth;
+			e.style.width=width+'px';
+			
+			setTimeout(function(){ 
+				height=e.contentWindow.document.body.scrollHeight+50;
+				e.style.height=height+'px';		
+			}, 1000);
+					
+		}
+
+	function changeForm(e)		
+	{
+		if(e.value=='lk' || e.value=='ostalo')
+		{
+			document.getElementById('stanice').disabled=true;
+			document.getElementById('vrsta').disabled=true;
+			document.getElementById('vrijeme').disabled=true;
+			document.getElementById('btn-reset').disabled=true;
+			if(e.value=='ostalo')
+			{
+				document.getElementById('graph-with-map-content').hidden=true;
+				document.getElementById('div-ostalo').hidden=false;						
+			}
+			else
+			{
+				document.getElementById('graph-with-map-content').hidden=false;
+				document.getElementById('div-ostalo').hidden=true;						
+			}
+			
+		}
+		else
+		{
+			document.getElementById('stanice').disabled=false;
+			document.getElementById('vrsta').disabled=false;
+			document.getElementById('vrijeme').disabled=false;
+			document.getElementById('btn-reset').disabled=false;
+
+			document.getElementById('graph-with-map-content').hidden=false;
+			document.getElementById('div-ostalo').hidden=true;						
+		}
+	}
+	
+	function highlight_marker(id){
+		markers[id]._icon.classList.add('highlighted');		
+	}
+	function highlight_marker_off(id){
+		markers[id]._icon.classList.remove('highlighted');		
+	}
+	
+</script>
+
+
+
+	</body>
+</html>
+
