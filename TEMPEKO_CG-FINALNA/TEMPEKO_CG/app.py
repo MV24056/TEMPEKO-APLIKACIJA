@@ -14,6 +14,14 @@ ZHMS='https://www.meteo.co.me/Meteorologija/aws_m.php?vrsta=&stanica=&vrijeme=24
 ARCHIVE='https://archive-api.open-meteo.com/v1/archive'
 app=Flask(__name__)
 
+@app.template_filter('datum')
+def datum(value):
+    if not value: return '—'
+    try:
+        t=datetime.fromisoformat(value)
+        return t.strftime('%d.%m.%Y. u %H:%M' if len(value)>10 else '%d.%m.%Y.')
+    except (ValueError, TypeError): return value
+
 def now(): return datetime.now(TZ).replace(tzinfo=None)
 def db():
     c=sqlite3.connect(DB); c.row_factory=sqlite3.Row; return c
@@ -161,24 +169,22 @@ def refresh():
         msg = f'Preuzeto {broj} zapisa sa ZHMS-a.'
     except Exception as e:
         app.logger.exception('ZHMS greska')
-        msg = f'Greska: {type(e).__name__}: {e}'
+        msg = 'Preuzimanje ZHMS mjerenja nije uspjelo. Sačuvani podaci ostaju.'
 
-    return redirect(url_for('home', city=request.form.get('city'), msg=msg))
-
-    return redirect(url_for('home', city=request.form.get('city'), msg=msg))
+    return redirect(url_for('home', city=request.form.get('city'), msg=msg, _anchor='live'))
 @app.post('/graph')
 def graph():
     city=request.form['city']
     try: msg=f'Uvezeno {fetch_graph(city)} zapisa grafikona.'
     except Exception as e: msg='Uvoz grafikona nije uspio: '+str(e)[:160]
-    return redirect(url_for('home',city=city,source='ZHMS grafikon (vrijeme izvora)',msg=msg))
+    return redirect(url_for('home',city=city,source='ZHMS grafikon (vrijeme izvora)',msg=msg,_anchor='noc'))
 
 @app.post('/history')
 def history():
     city=request.form['city']; start=request.form['start']; end=request.form['end']
     try: msg=f'Uvezeno {fetch_history(city,start,(date.fromisoformat(end)+timedelta(days=1)).isoformat())} istorijskih zapisa.'
     except Exception as e: msg='Uvoz nije uspio: '+str(e)[:180]
-    return redirect(url_for('home',city=city,start=start,end=end,source='Open-Meteo istorijski model',msg=msg))
+    return redirect(url_for('home',city=city,start=start,end=end,source='Open-Meteo istorijski model',msg=msg,_anchor='noc'))
 
 @app.post('/result')
 def result():
@@ -186,7 +192,7 @@ def result():
     if city in CITIES and all(v is not None for v in vals) and -10<=vals[0]<=60 and -10<=vals[1]<=60 and 0<vals[2]<=480:
         fresh=last and last['source']=='ZHMS mjerenje' and 0<=(now()-datetime.fromisoformat(last['time'])).total_seconds()<=1800
         with db() as c: c.execute('INSERT INTO results(city,time,before,after,minutes,outside,outside_time) VALUES(?,?,?,?,?,?,?)',(city,now().isoformat(timespec='minutes'),*vals,last['temp'] if fresh else None,last['time'] if fresh else None))
-    return redirect(url_for('home',city=city))
+    return redirect(url_for('home',city=city,_anchor='rezultati'))
 
 @app.get('/csv')
 def export():
