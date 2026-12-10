@@ -62,11 +62,45 @@ def save_graph(text,city):
     with db() as c: c.executemany('INSERT OR REPLACE INTO readings VALUES(?,?,?,?,?,?,?,?,?)',rows)
     return len(rows)
 
+
+def zhms_verify():
+    import certifi
+    bundle = ROOT / 'zhms-ca-bundle.pem'
+    bundle.write_bytes(
+        Path(certifi.where()).read_bytes()
+        + b'\n'
+        + (ROOT / 'zhms-chain.pem').read_bytes()
+    )
+    return str(bundle)
+
+
 def fetch_graph(city):
-    r=requests.get('https://www.meteo.co.me/Meteorologija/aws-graph.php',params={'v':'glavna','s':CITIES[city],'name':city,'p':'','d':''},timeout=20); r.raise_for_status(); return save_graph(r.text,city)
+    r = requests.get(
+        'https://www.meteo.co.me/Meteorologija/aws-graph.php',
+        params={
+            'v': 'glavna',
+            's': CITIES[city],
+            'name': city,
+            'p': '',
+            'd': ''
+        },
+        timeout=20,
+        verify=zhms_verify()
+    )
+    r.raise_for_status()
+    return save_graph(r.text, city)
+
 
 def fetch_zhms():
-    r=requests.get(ZHMS,timeout=15); r.raise_for_status(); return save_zhms(r.text)
+    r = requests.get(
+        ZHMS,
+        timeout=15,
+        verify=zhms_verify()
+    )
+    r.raise_for_status()
+    return save_zhms(r.text)
+
+
 
 def fetch_history(city,start,end):
     if city not in CITIES or not date.fromisoformat(start)<=date.fromisoformat(end)<now().date() or (date.fromisoformat(end)-date.fromisoformat(start)).days>92: raise ValueError('Izaberite prošli period do 93 dana.')
